@@ -1,0 +1,44 @@
+# Constitucion de inversion. El servidor la aplica a cada propuesta (codigo, no LLM).
+# Cambiarla es una decision tuya: los agentes NO deben editar este archivo.
+
+limites:
+  max_orden_usd: 2.0
+  max_posicion_pct: 1.0          # 1.0 = puede ser toda la cartera (1 sola posicion con ~3 USD)
+  max_posiciones_abiertas: 1
+  max_ordenes_dia: 5
+  max_perdida_dia_usd: 0.5
+
+exigencias:
+  tesis_min_caracteres: 80
+  premortem_min_caracteres: 30
+  stop_obligatorio: true
+  rr_minimo: 2.0                 # (objetivo - entrada) / (entrada - stop)
+  vencimiento_tesis_max_dias: 10
+  solo_horario_mercado: true     # en DRY_RUN solo advierte
+  tipos_orden_permitidos: [LIMIT]
+  time_in_force_permitidos: [DAY]  # GTC prohibido: la API no permite cancelar ordenes
+  validez_aprobacion_horas: 4
+
+anti_impulso:
+  enfriamiento_minutos: 30
+  enfriar_si_emocion: [euforia, miedo, fomo, revancha, ansiedad]
+  enfriar_si_movimiento_dia_pct: 5
+  espera_tras_perdida_mismo_simbolo_horas: 24
+  promediar_a_la_baja_requiere_tesis_nueva: true
+
+overrides:
+  permitidos: true
+  justificacion_min_caracteres: 50
+  # reglas que NUNCA se pueden saltar
+  no_permitidos: [K1, L6, L7, E6, E7]
+
+alertas:
+  caida_dia_pct: 3
+  caida_desde_entrada_pct: 5
+  dividendo_dias_antes: 7
+
+vigia:
+  intervalo_minutos: 5
+  max_peticiones_minuto: 20
+  noticias_por_simbolo: 3
+  lista_inicial: [SPY, AAPL]

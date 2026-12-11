@@ -1,0 +1,17 @@
+{
+  "permissions": {
+    "ask": [
+      "mcp__wallbit-copilot__execute_proposal",
+      "mcp__wallbit-copilot__override_rule",
+      "mcp__wallbit-copilot__fund_investment",
+      "mcp__wallbit-copilot__withdraw_investment"
+    ],
+    "deny": [
+      "Edit(/constitucion.yaml)",
+      "Write(/constitucion.yaml)",
+      "Edit(/.env)",
+      "Write(/.env)",
+      "Read(/.env)"
+    ]
+  }
+}
